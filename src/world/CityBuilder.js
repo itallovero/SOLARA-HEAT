@@ -461,7 +461,7 @@ export class City {
         const stack = 1 + Math.floor(r() * 3);
         for (let s = 0; s < stack; s++) {
           const y = 0.15 + s * 2.6;
-          gb.box(x, y, z, x + 12.2, y + 2.55, z + 2.45, cols[Math.floor(r() * cols.length)], [4, 2.6, 0.6, r()]);
+          gb.box(x, y, z, x + 12.2, y + 2.55, z + 2.45, cols[Math.floor(r() * cols.length)], [6, 2.6, 0.6, r()]);
         }
         this.addCollider(x, 0, z, x + 12.2, 0.15 + stack * 2.6, z + 2.45, 'prop');
       }
@@ -838,9 +838,8 @@ export class City {
       leg.position.set(s * 7, -(R + 4) / 2, zz); leg.rotation.z = s * 0.3;
       g.add(leg);
     }
-    g.rotation.y = Math.PI / 2;
     this.scene.add(g);
-    this.addCollider(wx - 4.5, pr.h, wz - 9, wx + 4.5, pr.h + 50, wz + 9);
+    this.addCollider(wx - 9, pr.h, wz - 4, wx + 9, pr.h + 3, wz + 4);
     this.dynamic.push((dt) => {
       wheel.rotation.z += dt * 0.05;
       for (const c of cabins) c.rotation.z = -wheel.rotation.z;

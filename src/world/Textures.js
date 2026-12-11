@@ -79,7 +79,7 @@ export function makeTextures() {
   // Portuguese-style wave pavement (calçadão) for the beach promenade
   {
     const [c, ctx] = canvas(256);
-    ctx.fillStyle = '#eee8dc'; ctx.fillRect(0, 0, 256, 256);
+    ctx.fillStyle = '#cfc8b8'; ctx.fillRect(0, 0, 256, 256);
     ctx.fillStyle = '#2b2b2b';
     for (let band = -1; band < 3; band++) {
       ctx.beginPath();

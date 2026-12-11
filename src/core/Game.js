@@ -474,8 +474,8 @@ export class Game {
     this.grade.uniforms.uNight.value = U.uNight.value;
     const pl = this.player;
     this.grade.uniforms.uDamage.value = pl && pl.state !== 'dead' ? clamp((40 - pl.health) / 40, 0, 1) * 0.6 : pl?.state === 'dead' ? 0.9 : 0;
-    this.bloom.strength = 0.35 + U.uNight.value * 0.55;
-    this.bloom.threshold = U.uNight.value > 0.5 ? 0.72 : 0.9;
+    this.bloom.strength = 0.22 + U.uNight.value * 0.6;
+    this.bloom.threshold = U.uNight.value > 0.5 ? 0.75 : 0.98;
     if (this.settings.data.post || this.settings.data.bloom) this.composer.render(dt);
     else this.renderer.render(this.scene, this.camera);
   }

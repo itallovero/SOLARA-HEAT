@@ -58,9 +58,9 @@ const KEYS = [
   [0, '#030614', '#0b1430', '#6f86c8', 0.0, '#2a3a6a', '#0b0b14', 0.2, '#0a1124'],
   [5, '#0a1030', '#2a2a55', '#ff9a5a', 0.0, '#3a4a7a', '#151520', 0.24, '#1c2142'],
   [6.3, '#3b5ba5', '#ff9e6b', '#ffb070', 1.2, '#8aa0d0', '#5a4a40', 0.6, '#e8a088'],
-  [8, '#3f7fd6', '#a9d4f5', '#fff0d8', 2.6, '#bcd8ff', '#6b6048', 0.85, '#bcd3ea'],
-  [12, '#2c6fd4', '#a6d2f7', '#fffaf0', 3.1, '#c8e0ff', '#70664e', 0.95, '#bfd7ee'],
-  [16, '#3576cf', '#b5d6f2', '#fff0d0', 2.7, '#c0d8f8', '#6e624a', 0.9, '#c4d6e8'],
+  [8, '#3f7fd6', '#a9d4f5', '#fff0d8', 2.3, '#bcd8ff', '#6b6048', 0.85, '#bcd3ea'],
+  [12, '#2c6fd4', '#a6d2f7', '#fffaf0', 2.6, '#c8e0ff', '#70664e', 0.95, '#bfd7ee'],
+  [16, '#3576cf', '#b5d6f2', '#fff0d0', 2.4, '#c0d8f8', '#6e624a', 0.9, '#c4d6e8'],
   [18, '#4a5fa8', '#ff8a5c', '#ff8a48', 1.6, '#c09cb8', '#5b4434', 0.7, '#f0a080'],
   [19.2, '#1d2050', '#c0507a', '#ff5a3a', 0.25, '#6a5a90', '#2a2030', 0.5, '#7a4a6a'],
   [20.5, '#060a22', '#1b1d48', '#7f8fd0', 0.0, '#2e3c70', '#0c0c16', 0.22, '#141838'],
@@ -244,7 +244,7 @@ export class Environment {
     const fogK = this.cur.fog;
     this.scene.fog.near = lerp(140, 15, fogK);
     this.scene.fog.far = lerp(1300, 220, fogK);
-    this.renderer.toneMappingExposure = lerp(1.05, 1.2, nightK);
+    this.renderer.toneMappingExposure = lerp(0.95, 1.15, nightK);
 
     // rain
     this.rain.visible = this.cur.rain > 0.02;

@@ -36,8 +36,8 @@ export function createBuildingMaterial() {
         void evalFacade(){
           fWin=0.0; fLit=0.0; fGlass=0.0; fFrame=0.0; fLitCol=vec3(1.0,0.8,0.5);
           float style = vFacade.x;
-          if(style < -0.5) return;
-          float floorH = vFacade.y; float bayW = vFacade.z; float seed = vFacade.w;
+          if(style < -0.5 || style > 5.5) return;
+          float floorH = floor(vFacade.y * 100.0 + 0.5) / 100.0; float bayW = floor(vFacade.z * 100.0 + 0.5) / 100.0; float seed = floor(vFacade.w * 997.0 + 0.5);
           vec2 cell = floor(vec2(vFuv.x / bayW, vFuv.y / floorH));
           vec2 lc = vec2(fract(vFuv.x / bayW), fract(vFuv.y / floorH));
           float ww = 0.6, wh = 0.55, wy = 0.25;
@@ -59,16 +59,21 @@ export function createBuildingMaterial() {
           float fy = step(wy - 0.03 * (bayW/floorH), lc.y) * step(lc.y, wy + wh + 0.03 * (bayW/floorH));
           fFrame = fx * fy * (1.0 - fWin);
           // lit windows at night
-          float r = h21(cell + vec2(seed * 17.13, seed * 3.7));
-          float r2 = h21(cell.yx + vec2(seed * 5.1, 9.2));
+          float r = h21(cell * 0.731 + vec2(seed * 0.1713, seed * 0.037));
+          float r2 = h21(cell.yx * 0.519 + vec2(seed * 0.051, 9.2));
           float occupancy = mix(0.12, 0.42, uNight);
           if(ground) { occupancy = 0.7; }
           fLit = step(r, occupancy) * fWin;
           fLitCol = mix(vec3(1.0,0.72,0.42), vec3(0.75,0.88,1.0), step(0.7, r2));
           if(r2 > 0.93) fLitCol = vec3(1.0, 0.45, 0.75);
           if(ground) fLitCol = mix(vec3(0.75,0.55,0.35), vec3(0.35,0.6,0.62), step(0.6, r2));
-          // inner variation: blinds / curtains
+          // inner variation: blinds / curtains / shop shelves
           fLitCol *= 0.65 + 0.35 * smoothstep(0.0, 0.6, lc.y - wy);
+          if(ground){
+            float shelf = step(0.75, fract((lc.y - wy) / wh * 4.0));
+            float post = step(0.92, fract((lc.x - mx) / ww * 3.0));
+            fLitCol *= (0.45 + 0.3 * r2) * (1.0 - 0.5 * max(shelf, post));
+          }
           fGlass = fWin;
         }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
@@ -77,6 +82,8 @@ export function createBuildingMaterial() {
           float grime = fbm(vWPos.xz * 0.15 + vWPos.y * 0.05);
           float streak = fbm(vec2(vFuv.x * 0.8, vFuv.y * 0.04));
           if(vFacade.x > -1.5) diffuseColor.rgb *= 0.86 + 0.22 * grime - 0.1 * smoothstep(0.55, 0.9, streak);
+          // corrugated metal ribs (containers, warehouses)
+          if(vFacade.x > 5.5 || (vFacade.x > 3.5 && vFacade.x < 4.5)) diffuseColor.rgb *= 0.82 + 0.18 * smoothstep(0.3, 0.5, abs(fract(vFuv.x * 2.2) - 0.5) * 2.0);
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.55, fFrame);
           vec3 glassCol = vFacade.x < 0.5 ? vec3(0.08, 0.16, 0.2) : vec3(0.05, 0.07, 0.09);
           diffuseColor.rgb = mix(diffuseColor.rgb, glassCol, fGlass);
@@ -101,7 +108,7 @@ export function createBuildingMaterial() {
 
 // Roads: uv.x = metres across (0..16), uv.y = metres along. aRoad.x = kind (0 segment, 1 intersection), aRoad.y = length
 export function createRoadMaterial(tex) {
-  const m = new THREE.MeshStandardMaterial({ color: 0x3a3b3f, roughness: 0.92, metalness: 0.0 });
+  const m = new THREE.MeshStandardMaterial({ color: 0x4b4d53, roughness: 0.92, metalness: 0.0 });
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uWet = U.uWet; sh.uniforms.uTime = U.uTime;
     sh.vertexShader = sh.vertexShader

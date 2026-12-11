@@ -359,6 +359,8 @@ export function steerToward(v, tx, tz, desired, dt, aggressive = false) {
     v.input.throttle = -1; v.input.steer = -Math.sign(ang) || 1; v.input.handbrake = false;
     return;
   }
+  // slow down for sharp turns so the tyre grip limit isn't exceeded
+  if (Math.abs(ang) > 0.25) desired = Math.min(desired, Math.max(7, 30 - Math.abs(ang) * 20));
   let steer = clamp(ang * 2.2, -1, 1);
   if (fs < -1) steer = -steer;
   let thr;

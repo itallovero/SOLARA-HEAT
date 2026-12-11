@@ -118,12 +118,16 @@ export class Vehicle {
       if (Math.abs(vF) < 0.05 && thr === 0) vF = 0;
 
       // steering
-      const sf = 1 / (1 + Math.abs(vF) * 0.035);
+      const sf = 1 / (1 + Math.abs(vF) * 0.018);
       const maxSteer = S.steer * sf;
       this.steerAngle = damp(this.steerAngle, inp.steer * maxSteer, 10, dt);
       const wb = this.spec.wb;
       let target = vF * Math.tan(this.steerAngle) / wb;
       const grip = hb ? 1.1 : S.grip * (1 - 0.3 * clamp((Math.abs(vR) - 4) / 8, 0, 1));
+      // tyre grip limits the achievable yaw rate (lateral acceleration ~1.3-1.6 g)
+      const aMax = S.grip * (hb ? 2.6 : 1.6);
+      const wMax = aMax / Math.max(4, Math.abs(vF));
+      target = clamp(target, -wMax, wMax);
       if (hb) target *= 1.45;
       this.yawRate = damp(this.yawRate, target, hb ? 4 : 9, dt);
       // counter-steer recovery
