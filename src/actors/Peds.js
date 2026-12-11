@@ -29,7 +29,7 @@ export class Peds {
   constructor(game) {
     this.game = game;
     this.list = [];
-    this.target = 42;
+    this.target = 64;
     this.spawnT = 0;
   }
 
@@ -39,16 +39,16 @@ export class Peds {
     return [[x0, z0], [x1, z0], [x1, z1], [x0, z1]][k];
   }
 
-  spawnCiv(px, pz) {
-    for (let t = 0; t < 6; t++) {
+  spawnCiv(px, pz, minD = 32, maxD = 115) {
+    for (let t = 0; t < 8; t++) {
       const bx = Math.floor(Math.random() * N), bz = Math.floor(Math.random() * N);
       const k = Math.floor(Math.random() * 4);
       const a = this.corner(bx, bz, k), b = this.corner(bx, bz, (k + 1) % 4);
       const u = Math.random();
       const x = a[0] + (b[0] - a[0]) * u, z = a[1] + (b[1] - a[1]) * u;
       const d = Math.hypot(x - px, z - pz);
-      if (d < 45 || d > 130) continue;
-      if (this.game.vehicles.isVisible(x, z) && d < 80) continue;
+      if (d < minD || d > maxD) continue;
+      if (minD > 10 && this.game.vehicles.isVisible(x, z) && d < 70) continue;
       const area = areaTypeAt(x, z);
       const look = {};
       if (area === 'beach' && Math.random() < 0.5) { look.shorts = true; look.sleeves = false; }
@@ -161,10 +161,10 @@ export class Peds {
       const civs = this.list.filter((p) => p.kind === 'civ').length;
       const night = g.env.night;
       const want = this.target * g.settings.data.density * (night > 0.6 ? 0.6 : 1);
-      if (civs < want) this.spawnCiv(focus.x, focus.z);
+      if (civs < want) { this.spawnCiv(focus.x, focus.z); if (civs < want * 0.5) this.spawnCiv(focus.x, focus.z); }
       for (const p of [...this.list]) {
         const d = p.h.pos.distanceTo(focus);
-        if ((d > 170 && !p.mission) || (p.dead && p.timer <= 0 && d > 30)) this.remove(p);
+        if ((d > 150 && !p.mission) || (p.dead && p.timer <= 0 && d > 30)) this.remove(p);
       }
     }
     const vehicles = g.vehicles.list;
@@ -382,3 +382,8 @@ export function rayCapsule(ox, oy, oz, dx, dy, dz, base, height, r) {
   return t;
 }
 export { wrapAngle, _v };
+
+// Fill the streets around a point immediately (used when a game starts / player respawns)
+Peds.prototype.populate = function (px, pz, n) {
+  for (let i = 0; i < n; i++) this.spawnCiv(px, pz, 8, 110);
+};

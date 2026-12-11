@@ -114,7 +114,7 @@ export class Vehicle {
       vF += acc * dt;
       if (hb) { vF -= Math.sign(vF) * Math.min(Math.abs(vF), 9 * dt); this.braking = true; }
       // drag & rolling resistance
-      vF -= vF * (0.12 + 0.0016 * Math.abs(vF)) * dt * (thr === 0 ? 2.2 : 1);
+      vF -= vF * (0.06 + 0.001 * Math.abs(vF)) * dt * (thr === 0 ? 3 : 1);
       if (Math.abs(vF) < 0.05 && thr === 0) vF = 0;
 
       // steering
@@ -125,7 +125,7 @@ export class Vehicle {
       let target = vF * Math.tan(this.steerAngle) / wb;
       const grip = hb ? 1.1 : S.grip * (1 - 0.3 * clamp((Math.abs(vR) - 4) / 8, 0, 1));
       // tyre grip limits the achievable yaw rate (lateral acceleration ~1.3-1.6 g)
-      const aMax = S.grip * (hb ? 2.6 : 1.6);
+      const aMax = S.grip * (hb ? 3.0 : 2.0);
       const wMax = aMax / Math.max(4, Math.abs(vF));
       target = clamp(target, -wMax, wMax);
       if (hb) target *= 1.45;
@@ -232,7 +232,7 @@ export class Vehicle {
       const impact = -vn;
       this.yawRate += torque * 0.08 * Math.min(impact, 20) / 10;
       if (impact > 3.5) {
-        this.damage(impact * impact * 1.1, null);
+        this.damage(impact * impact * 0.8, null);
         this.lastImpact = { speed: impact, x: this.pos.x - nx * r, y: this.pos.y + 0.6, z: this.pos.z - nz * r };
         if (fx && impact > 6) fx.burst('spark', this.lastImpact, Math.min(30, impact * 2) | 0, 5);
       }

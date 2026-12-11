@@ -66,7 +66,11 @@ export class VehicleManager {
     v.dispose();
   }
 
-  spawnTraffic(px, pz) {
+  populate(px, pz) {
+    for (let i = 0; i < this.trafficTarget * this.game.settings.data.density; i++) this.spawnTraffic(px, pz, 25);
+    for (let i = 0; i < this.parkedTarget * this.game.settings.data.density; i++) this.spawnParked(px, pz, 10);
+  }
+  spawnTraffic(px, pz, minD = 70) {
     const R = this.roads;
     for (let tries = 0; tries < 6; tries++) {
       const i = Math.floor(Math.random() * (N + 1)), j = Math.floor(Math.random() * (N + 1)), d = Math.floor(Math.random() * 4);
@@ -78,8 +82,8 @@ export class VehicleManager {
       const a = path.pts[0], b = path.pts[1];
       const x = a.x + (b.x - a.x) * t, z = a.z + (b.z - a.z) * t;
       const dist = Math.hypot(x - px, z - pz);
-      if (dist < 70 || dist > 230) continue;
-      if (this.isVisible(x, z) && dist < 140) continue;
+      if (dist < minD || dist > 230) continue;
+      if (minD > 30 && this.isVisible(x, z) && dist < 140) continue;
       if (this.list.some((o) => Math.abs(o.pos.x - x) < 9 && Math.abs(o.pos.z - z) < 9)) continue;
       const type = pick(TRAFFIC_TYPES);
       const v = this.create(type, null, x, z, Math.atan2(fx, fz), 'ai');
@@ -95,13 +99,13 @@ export class VehicleManager {
     if (this.game.humans.add(h)) { v.driver = h; h.vehicle = v; }
     return h;
   }
-  spawnParked(px, pz) {
+  spawnParked(px, pz, minD = 40) {
     const spots = this.game.city.parking.concat(this.roads.parkSpots);
     for (let tries = 0; tries < 8; tries++) {
       const s = spots[Math.floor(Math.random() * spots.length)];
       const d = Math.hypot(s.x - px, s.z - pz);
-      if (d < 40 || d > 170) continue;
-      if (this.isVisible(s.x, s.z) && d < 110) continue;
+      if (d < minD || d > 170) continue;
+      if (minD > 20 && this.isVisible(s.x, s.z) && d < 110) continue;
       if (this.list.some((o) => Math.abs(o.pos.x - s.x) < 5 && Math.abs(o.pos.z - s.z) < 5)) continue;
       const v = this.create(pick(TRAFFIC_TYPES.filter((t) => t !== 'taxi')), null, s.x, s.z, s.yaw ?? s.rot ?? 0, 'parked');
       v.parkedSpawn = true;

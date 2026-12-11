@@ -83,12 +83,14 @@ function buildGeometries() {
   }
   // hair styles (pivot = neck base, matching head)
   {
-    const cap = new THREE.SphereGeometry(0.124, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55).scale(1, 1.05, 1.06).translate(0, 0.215, -0.01);
-    G.hairShort = merge([vc(cap)]);
+    const cap = new THREE.SphereGeometry(0.124, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.42).scale(1.02, 1.0, 1.06).translate(0, 0.228, -0.012);
+    // back of the head is covered lower than the forehead
+    const backHair = new THREE.SphereGeometry(0.122, 10, 6, Math.PI * 0.6, Math.PI * 0.8, Math.PI * 0.3, Math.PI * 0.4).translate(0, 0.21, -0.012);
+    G.hairShort = merge([vc(cap), vc(backHair)]);
     const cap2 = cap.clone();
     const back = new THREE.CylinderGeometry(0.11, 0.09, 0.26, 10, 1, true, Math.PI * 0.6, Math.PI * 1.8).translate(0, 0.12, -0.02);
     const tail = new THREE.SphereGeometry(0.05, 6, 6).scale(1, 2.2, 1).translate(0, 0.08, -0.12);
-    G.hairLong = merge([vc(cap2), vc(back), vc(tail)]);
+    G.hairLong = merge([vc(cap2), vc(backHair.clone()), vc(back), vc(tail)]);
     const hat = new THREE.CylinderGeometry(0.13, 0.125, 0.08, 12).translate(0, 0.3, 0);
     const brim = new THREE.BoxGeometry(0.2, 0.015, 0.12).translate(0, 0.27, 0.12);
     const badge = new THREE.BoxGeometry(0.04, 0.035, 0.01).translate(0, 0.31, 0.127);

@@ -214,6 +214,7 @@ export class Game {
     this.player.spawn(POI.safehouse.x, POI.safehouse.z - 4, Math.PI);
     this.spawnGarageCar();
     this.started = true;
+    this.populateWorld();
     this.activities.init();
     this.missions.refreshGivers();
     setTimeout(() => this.missions.start(STORY[0]), 1200);
@@ -236,6 +237,7 @@ export class Game {
     this.player.spawn(POI.safehouse.x, POI.safehouse.z - 4, Math.PI);
     this.spawnGarageCar();
     this.started = true;
+    this.populateWorld();
     this.activities.init();
     this.missions.refreshGivers();
     this.hud.notify('Jogo carregado.', 2);
@@ -262,6 +264,12 @@ export class Game {
       gc.paintMat.metalness = 1; gc.paintMat.roughness = 0.15; gc.owned = true; gc.persistent = true; gc.upg.engine = 3; gc.upg.handling = 2; gc.upg.nitro = 1;
       this.goldCar = gc;
     }
+  }
+
+  populateWorld() {
+    const p = this.player.position;
+    this.vehicles.populate(p.x, p.z);
+    this.peds.populate(p.x, p.z, Math.round(this.peds.target * this.settings.data.density * 0.7));
   }
 
   setPaused(p) {
@@ -328,6 +336,7 @@ export class Game {
     this.player.spawn(p.x, p.z + (where === 'hospital' ? 6 : -6), 0);
     this.player.human.downT = 0;
     this.player.invuln = 3;
+    this.populateWorld();
     this.env.hour = (this.env.hour + 6) % 24;
     this.ui.overlay(null);
   }
