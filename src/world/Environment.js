@@ -25,20 +25,23 @@ void main(){
   // moon
   float md = max(dot(d, uMoonDir), 0.0);
   col += vec3(0.85,0.9,1.0) * (smoothstep(0.9993, 0.9996, md) * 1.6 + pow(md, 60.0) * 0.15) * uNightK;
-  // stars
-  if(e > 0.0 && uEnv < 0.5){
-    vec3 sp = d * 220.0;
-    vec2 cell = floor(sp.xz / (0.6 + e));
-    float st = step(0.998, h21(cell + floor(sp.y)));
-    float tw = 0.6 + 0.4 * sin(uTime * 3.0 + h21(cell) * 40.0);
-    col += vec3(st * tw) * uNightK * uNightK * smoothstep(0.0, 0.25, e) * (1.0 - uCloud);
+  // stars (3D hashed cells -> round dots)
+  if(e > 0.02 && uEnv < 0.5){
+    vec3 sp = d * 420.0;
+    vec3 c = floor(sp);
+    float r = fract(sin(dot(c, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+    if(r > 0.9975){
+      float s = smoothstep(0.42, 0.0, length(fract(sp) - 0.5));
+      float tw = 0.65 + 0.35 * sin(uTime * 2.0 + r * 900.0);
+      col += vec3(s * tw * (0.6 + 2.0 * (r - 0.9975) / 0.0025)) * uNightK * uNightK * smoothstep(0.02, 0.3, e) * (1.0 - uCloud);
+    }
   }
   // clouds (planar projection)
   if(e > 0.01){
-    vec2 uv = d.xz / (e + 0.08) * 1.4 + vec2(uTime * 0.004, uTime * 0.0015);
-    float n = fbm(uv);
+    vec2 uv = d.xz / (e + 0.12) * 1.4 + vec2(uTime * 0.004, uTime * 0.0015);
+    float n = uEnv > 0.5 ? vn(uv * 0.9) * 0.6 + 0.25 : fbm(uv);
     float cover = mix(0.62, 0.28, uCloud);
-    float c = smoothstep(cover, cover + 0.25, n) * smoothstep(0.01, 0.15, e);
+    float c = smoothstep(cover, cover + 0.25, n) * smoothstep(0.03, 0.22, e);
     vec3 cloudLit = mix(uHorizon * 1.1 + uSunCol * 0.25, vec3(0.95), 0.4) * (1.0 - 0.55 * uCloud);
     cloudLit = mix(cloudLit, vec3(0.05,0.06,0.1), uNightK * 0.85);
     cloudLit += uSunCol * pow(sd, 6.0) * 0.6 * (1.0 - uNightK);

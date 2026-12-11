@@ -120,3 +120,11 @@ export const RAMPS = [
   { x: -450, z: 50, rot: 0, len: 9, w: 5, h: 2.3 },
   { x: -580, z: 200, rot: Math.PI, len: 10, w: 6, h: 3.0 },
 ];
+
+// Areas used by scripted missions: kept free of buildings by the city generator.
+export const MISSION_SPOTS = [
+  { x: -350, z: -55, r: 22 },   // Corvos hangout (Bico de Corvo)
+  { x: -430, z: 516, r: 14 },   // Raio GT on the docks (Ferro-Velho)
+  { x: 150, z: 560, r: 6 },     // pier drop-off
+  { x: -150, z: 202, r: 8 },    // Oficina Neon forecourt
+];

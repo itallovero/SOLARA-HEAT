@@ -119,7 +119,7 @@ export class Game {
     this.hud = new HUD(this);
     await this.tick('Pós-processamento…', 0.9);
     this.setupPost();
-    this.headlight = new THREE.SpotLight(0xfff1d6, 0, 70, 0.55, 0.5, 1.2);
+    this.headlight = new THREE.SpotLight(0xfff1d6, 0, 55, 0.5, 0.6, 1.4);
     this.headlight.castShadow = false;
     this.scene.add(this.headlight, this.headlight.target);
     // a few real point lights recycled across the nearest street lamps at night
@@ -405,7 +405,7 @@ export class Game {
     const night = U.uNight.value;
     const v = this.player.vehicle;
     if (v && night > 0.3 && v.state !== 'wreck') {
-      this.headlight.intensity = 120 * night;
+      this.headlight.intensity = 45 * night;
       const p = v.localToWorld(0, 0.8, v.L / 2);
       this.headlight.position.copy(p);
       this.headlight.target.position.copy(v.localToWorld(0, -1.5, v.L / 2 + 18));

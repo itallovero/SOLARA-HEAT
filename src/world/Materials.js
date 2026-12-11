@@ -85,7 +85,7 @@ export function createBuildingMaterial() {
         roughnessFactor = mix(roughnessFactor, 0.08, fGlass);
         roughnessFactor *= 1.0 - 0.45 * uWet;`)
       .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
-        metalnessFactor = mix(metalnessFactor, vFacade.x < 0.5 ? 0.85 : 0.5, fGlass);`)
+        metalnessFactor = mix(metalnessFactor, (vFacade.x < 0.5 ? 0.8 : 0.45) * (1.0 - fLit), fGlass);`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         if(vFacade.x < -1.5) {
           // neon / self-lit element: vertex colour is the light colour

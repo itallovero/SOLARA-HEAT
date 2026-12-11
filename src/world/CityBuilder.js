@@ -35,6 +35,7 @@ export class City {
     for (const p of L.PROPERTIES) this.reserved.push([p.x, p.z, 6]);
     for (const c of L.COLLECTIBLES) this.reserved.push([c.x, c.z, 4]);
     for (const r of L.RAMPS) this.reserved.push([r.x, r.z, 14]);
+    for (const m of L.MISSION_SPOTS) this.reserved.push([m.x, m.z, m.r]);
     this.buildingMat = createBuildingMaterial();
   }
 
