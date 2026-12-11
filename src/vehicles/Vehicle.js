@@ -185,7 +185,7 @@ export class Vehicle {
       this.inWater += dt;
       this.pos.y = Math.max(g, WATER_Y - 0.4 - Math.min(this.inWater, 3) * 0.6);
       this.vel.y = 0; this.onGround = true;
-      if (this.inWater > 3 && this.health > 0) this.damage(9999, null);
+      if (this.inWater > 3 && this.state !== 'wreck') { this.state = 'wreck'; this.health = 0; this.fireT = 0; this.paintMat.color.multiplyScalar(0.4); } // sunk
     }
 
     // body roll from lateral acceleration

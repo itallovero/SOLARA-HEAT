@@ -43,7 +43,20 @@ Todo o resto roda na simulação real do jogo: scripts de missão, gatilhos, fal
 
 Dinheiro ao fim da história: cerca de $31.900. Erros de página: **nenhum**.
 
-### 1.3 Testes de física (script ad hoc durante o desenvolvimento)
+### 1.3 `npm run test:systems` (scripts/systems-test.mjs)
+| Sistema | Resultado medido |
+|---|---|
+| Tiro de pistola num pedestre (4 disparos) | o pedestre cai (vida 50 → −70, estado `down`); nível de procurado vai a 2 |
+| Soco | o pedestre perde vida (50 → 36) e foge |
+| Dano em carro | fogo e depois explosão; o carro vira `wreck` |
+| Policial a pé com 1 estrela e jogador parado | **DETIDO**; volta na delegacia com nível de procurado zerado |
+| Morte → hospital | volta com vida 100 |
+| Carro na água | afunda (`wreck`); o jogador sai nadando |
+| Painéis (Arsenal, Oficina, Esconderijo, Pausa: mapa, estatísticas, missões, configurações) | abrem e fecham sem erro |
+| Conversa com pedestre (E) | o pedestre para, vira para o jogador e responde |
+| Erros de página | **nenhum** |
+
+### 1.4 Testes de física (script ad hoc durante o desenvolvimento)
 Bravo V8 sem upgrades, com passo fixo de 1/60 s:
 - **Aceleração:** 0→108 km/h em 3 s; velocidade máxima de cerca de 165 km/h.
 - **Frenagem:** de cerca de 165 km/h até parar em 2,3 s (50 m).
@@ -52,7 +65,7 @@ Bravo V8 sem upgrades, com passo fixo de 1/60 s:
 - **Rampa da praia a 100 km/h:** 1,03 s no ar, altura máxima de 3,5 m.
 - **Batida em parede a 80 km/h:** o carro para encostado na parede, sem atravessar, e sofre dano.
 
-### 1.4 Áudio (agente de áudio, Playwright headless)
+### 1.5 Áudio (agente de áudio, Playwright headless)
 - Todos os 16 sons de interface e 17 sons posicionais tocam sem erro.
 - O limite de 24 vozes simultâneas funciona.
 - Sirenes ficam limitadas a 4.

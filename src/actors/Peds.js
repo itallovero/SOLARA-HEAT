@@ -387,3 +387,40 @@ export { wrapAngle, _v };
 Peds.prototype.populate = function (px, pz, n) {
   for (let i = 0; i < n; i++) this.spawnCiv(px, pz, 8, 110);
 };
+
+const GREET = {
+  day: ['E aí, tudo certo?', 'Dia lindo pra praia, né?', 'Viu o preço do açaí? Absurdo!', 'Cuidado com os Corvos por aqui.', 'Tô atrasado pro trabalho!', 'Bom dia, meu rei!', 'Já ouviu a Pulso 101.3? Só pedrada.'],
+  night: ['Tá tarde pra andar sozinho…', 'Bora pra Boate Eclipse?', 'Essa cidade não dorme.', 'Boa noite, vizinho.', 'Viu as luzes da Roda Solar?'],
+  wanted: ['Sai de perto de mim!', 'Não quero confusão!', 'A polícia tá te procurando, hein?'],
+};
+// Talk to a nearby pedestrian (E). Returns true if someone answered.
+Peds.prototype.talk = function (player) {
+  const pp = player.human.pos;
+  let best = null, bd = 2.6;
+  for (const p of this.list) {
+    if (p.kind !== 'civ' || (p.state !== 'walk' && p.state !== 'idle')) continue;
+    const d = p.h.pos.distanceTo(pp);
+    if (d < bd) { bd = d; best = p; }
+  }
+  if (!best) return false;
+  const g = this.game;
+  best.state = 'idle'; best.timer = 4;
+  best.h.yaw = Math.atan2(pp.x - best.h.pos.x, pp.z - best.h.pos.z);
+  best.h.wave = 1;
+  const pool = g.police.wanted > 0 ? GREET.wanted : g.env.isNight ? GREET.night : GREET.day;
+  g.hud.notify(`<b>Pedestre:</b> “${pool[Math.floor(Math.random() * pool.length)]}”`, 3);
+  if (g.police.wanted > 0) { best.state = 'flee'; best.threat = pp.clone(); best.timer = 6; }
+  return true;
+};
+// Pedestrians react when the player points a gun at them
+Peds.prototype.aimedAt = function (origin, dir) {
+  for (const p of this.list) {
+    if (p.kind !== 'civ' || p.state === 'down' || p.state === 'flee' || p.dead) continue;
+    const dx = p.h.pos.x - origin.x, dz = p.h.pos.z - origin.z;
+    const d = Math.hypot(dx, dz);
+    if (d > 25 || d < 0.5) continue;
+    if ((dx * dir.x + dz * dir.z) / d > 0.97) {
+      p.state = 'flee'; p.threat = origin.clone(); p.timer = 8; p.h.wave = 1;
+    }
+  }
+};

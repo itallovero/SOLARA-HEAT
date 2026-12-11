@@ -189,6 +189,13 @@ export class Player {
       } else { this.fireT = 0.3; g.audio.playAt('empty_click', h.pos); if (ws.ammo > 0) this.reloadT = 1.2; }
     }
 
+    // pointing a gun at people scares them
+    if (this.aiming && this.weapon !== 'fists') {
+      this.aimScareT = (this.aimScareT || 0) - dt;
+      if (this.aimScareT < 0) { this.aimScareT = 0.3; const d = new THREE.Vector3(); g.camera.getWorldDirection(d); g.peds.aimedAt(h.pos, d); }
+    }
+    // talk to pedestrians
+    if (inp.hit('KeyE') && !g.missions.active && !g.hud._prompt) g.peds.talk(this);
     // enter vehicle
     if (inp.hit('KeyF') || inp.hit('Enter')) {
       const v = g.vehicles.nearestEnterable(h.pos, 3.2);

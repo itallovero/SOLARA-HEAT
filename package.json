@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:smoke": "node scripts/smoke-test.mjs",
-    "test:missions": "node scripts/mission-test.mjs"
+    "test:missions": "node scripts/mission-test.mjs",
+    "test:systems": "node scripts/systems-test.mjs"
   },
   "dependencies": {
     "three": "0.187.0"

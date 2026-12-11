@@ -11,7 +11,7 @@ const $ = (id) => document.getElementById(id);
 
 const CONTROLS = [
   ['Mover', 'W A S D'], ['Correr / Nitro', 'Shift'], ['Andar devagar', 'Alt / C'], ['Pular / Freio de mão', 'Espaço'],
-  ['Entrar / sair de veículo', 'F'], ['Interagir / iniciar missão', 'E'], ['Mirar', 'Botão direito'], ['Atirar / socar', 'Botão esquerdo'],
+  ['Entrar / sair de veículo', 'F'], ['Interagir / iniciar missão / falar com pedestres', 'E'], ['Mirar', 'Botão direito'], ['Atirar / socar', 'Botão esquerdo'],
   ['Trocar arma', 'Roda / 1-4'], ['Recarregar / próxima rádio', 'R'], ['Rádio anterior', 'Q'], ['Buzina', 'H'],
   ['Olhar para trás (carro)', 'C'], ['Sirene (viatura)', 'G'], ['Mapa', 'M'], ['Pausa', 'Esc / P'], ['Modo foto', 'F2'], ['Pular diálogo', 'Espaço / Enter'],
 ];

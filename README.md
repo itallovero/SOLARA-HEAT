@@ -35,7 +35,7 @@ Requisitos para jogar: um navegador moderno com **WebGL2** (Chrome, Edge ou Fire
 | Andar devagar | **Alt** ou **C** |
 | Pular / Freio de mão (drift) | **Espaço** |
 | Entrar / sair de veículo (puxa o motorista!) | **F** |
-| Interagir / iniciar missão / comprar | **E** |
+| Interagir / iniciar missão / comprar / falar com pedestres | **E** |
 | Mirar / atirar ou socar | **Botão direito / Botão esquerdo** |
 | Trocar arma | **Roda do mouse / 1-4** |
 | Recarregar · próxima rádio (no carro) | **R** |
@@ -89,7 +89,7 @@ Requisitos para jogar: um navegador moderno com **WebGL2** (Chrome, Edge ou Fire
 **Cidade viva**
 - **Trânsito autônomo** que segue faixas, obedece semáforos, mantém distância, faz conversões curvas e buzina para você.
 - Carros atingidos saem do trilho e passam para a física. O motorista se recompõe e segue dirigindo.
-- **Pedestres** que andam nas calçadas, atravessam nas faixas, param para conversar (acenam) e entram em pânico com tiros, batidas e explosões. Alguns revidam no soco.
+- **Pedestres** que andam nas calçadas, atravessam nas faixas, param para conversar (acenam) e entram em pânico com tiros, batidas, explosões e armas apontadas. Alguns revidam no soco. Você pode puxar conversa com **E**.
 - Densidade varia com o horário.
 
 **Polícia (fictícia)**
@@ -144,6 +144,7 @@ Veja [HANDOFF.md](HANDOFF.md) para a árvore de diretórios, as dependências, a
 npm run build
 npm run test:smoke      # boot, menu, andar, dirigir, tráfego, polícia, noite/chuva, salvar+recarregar
 npm run test:missions   # joga a história inteira (6 missões) com um "piloto automático" de teste
+npm run test:systems    # combate, explosões, prisão, morte, água, lojas, conversa com pedestres
 ```
 
 Os testes usam o Chromium headless do Playwright (WebGL por software).

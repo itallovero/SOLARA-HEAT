@@ -27,7 +27,8 @@ claude-gta/
 │   └── screenshots/           # Capturas reais do jogo (geradas pelos testes)
 ├── scripts/
 │   ├── smoke-test.mjs         # Teste automatizado de ponta a ponta (Playwright)
-│   └── mission-test.mjs       # Playthrough automatizado das 6 missões
+│   ├── mission-test.mjs       # Playthrough automatizado das 6 missões
+│   └── systems-test.mjs       # Combate, explosões, prisão, morte, água, lojas, conversa
 ├── release/
 │   └── solara-heat-v1.0.0.zip # Pacote exportável completo (fonte + dist)
 └── src/
@@ -117,6 +118,7 @@ Node.js recomendado: ≥ 20 (testado com 22.23.5).
 | Pré-visualização do build | `npm run preview` (http://localhost:4173) |
 | Teste de fumaça | `npm run test:smoke` (requer build + Playwright/Chromium) |
 | Teste de missões | `npm run test:missions` (requer build + Playwright/Chromium) |
+| Teste de sistemas | `npm run test:systems` (requer build + Playwright/Chromium) |
 
 O `dist/` é um site estático, sem backend. Ele precisa ser servido por HTTP, porque usa módulos ES; abrir via `file://` não funciona.
 
