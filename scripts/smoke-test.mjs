@@ -34,7 +34,7 @@ const step = async (name, fn) => {
   try { await fn(); results.push(`PASS ${name} (${Date.now() - t} ms)`); }
   catch (e) { results.push(`FAIL ${name}: ${e.message}`); }
 };
-const shot = (n) => page.screenshot({ path: join(OUT, n + '.png') });
+const shot = (n) => page.screenshot({ path: join(OUT, n + '.jpg'), type: 'jpeg', quality: 86 });
 const ev = (f, a) => page.evaluate(f, a);
 // Software-GL (SwiftShader) renders only a few frames per second, so gameplay is
 // advanced deterministically with game.simulate() while the key is held down.
@@ -114,7 +114,7 @@ await step('save + reload + continue', async () => {
 });
 await step('performance sample', async () => {
   await page.waitForTimeout(4000);
-  const s = await ev(() => { const g = window.__game; g.renderer.render(g.scene, g.camera); return { fps: g.fps, calls: g.renderer.info.render.calls, tris: g.renderer.info.render.triangles }; });
+  const s = await ev(() => { const g = window.__game; g.renderer.info.reset(); g.renderer.render(g.scene, g.camera); return { fps: g.fps, calls: g.renderer.info.render.calls, tris: g.renderer.info.render.triangles }; });
   results.push(`  headless software-GL (SwiftShader, no GPU) fps=${s.fps.toFixed(1)} main-pass drawCalls=${s.calls} triangles=${s.tris}`);
 });
 

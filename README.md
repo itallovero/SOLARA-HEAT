@@ -4,7 +4,13 @@
 
 Tudo é original: cidade, personagens, marcas, rádios e história. **Não há nenhum asset externo.** Geometria, texturas, músicas e efeitos sonoros são gerados por código em tempo real.
 
-![menu](docs/screenshots/01-menu.png)
+![menu](docs/screenshots/01-menu.jpg)
+
+| | |
+|---|---|
+| ![Entardecer](docs/screenshots/10-sunset-drive.jpg) | ![Centro](docs/screenshots/11-downtown-day.jpg) |
+| ![Praça do Sol](docs/screenshots/12-plaza.jpg) | ![Píer e Roda Solar](docs/screenshots/13-pier-dusk.jpg) |
+| ![Chuva noturna](docs/screenshots/16-rain.jpg) | ![Porto Ferro](docs/screenshots/15-docks.jpg) |
 
 ## Como jogar
 
