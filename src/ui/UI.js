@@ -82,11 +82,28 @@ export class UI {
   onKey(e) {
     const g = this.game;
     if (!g.started) return;
+    if (e.key && e.key.length === 1) { this.cheatBuf = ((this.cheatBuf || '') + e.key.toUpperCase()).slice(-12); this.checkCheats(); }
     if (e.code === 'Escape' || e.code === 'KeyP') {
       if (this.panelOpen) { if (performance.now() - this.openedAt > 350) this.closePanel(); }
       else if (e.code === 'KeyP' || !g.input.locked) this.openPause('map');
     } else if (e.code === 'KeyM' && !this.panelOpen) this.openPause('map');
     else if (e.code === 'F2') { e.preventDefault(); this.togglePhoto(); }
+  }
+
+  // Easter eggs: secret codes typed during gameplay
+  checkCheats() {
+    const g = this.game, b = this.cheatBuf;
+    const hit = (code) => b.endsWith(code) && (this.cheatBuf = '', true);
+    g.cheats = g.cheats || {};
+    if (hit('SOLZAO')) { g.economy.add(10000); g.hud.notify('☀ Código: SOLZÃO (+$10.000)', 3); }
+    else if (hit('MAREMANSA')) { g.police.clear('🌊 Código: MARÉ MANSA — polícia distraída.'); }
+    else if (hit('TEMPORAL')) { g.env.setWeather('storm'); g.hud.notify('⛈ Código: TEMPORAL', 3); }
+    else if (hit('CARANGO')) {
+      const p = g.player.position, y = g.player.human.yaw;
+      g.vehicles.create('sports', '#ff4fd8', p.x + Math.sin(y) * 5, p.z + Math.cos(y) * 5, y, 'parked').upg = { engine: 4, handling: 4, armor: 2, nitro: 1 };
+      g.hud.notify('🏎 Código: CARANGO', 3);
+    } else if (hit('IMORTAL')) { g.cheats.god = !g.cheats.god; g.hud.notify('Código: IMORTAL ' + (g.cheats.god ? 'ligado' : 'desligado'), 3); }
+    else if (hit('KAIDUARTE')) { g.hud.notify('"A cidade é de quem vive nela." — Kai Duarte', 4); g.fx.burst('confetti', g.player.position.clone().setY(g.player.position.y + 2), 80, 6, () => [Math.random(), Math.random(), Math.random()]); }
   }
 
   togglePhoto() {

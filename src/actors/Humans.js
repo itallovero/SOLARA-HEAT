@@ -85,7 +85,7 @@ function buildGeometries() {
   {
     const cap = new THREE.SphereGeometry(0.124, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.42).scale(1.02, 1.0, 1.06).translate(0, 0.228, -0.012);
     // back of the head is covered lower than the forehead
-    const backHair = new THREE.SphereGeometry(0.122, 10, 6, Math.PI * 0.6, Math.PI * 0.8, Math.PI * 0.3, Math.PI * 0.4).translate(0, 0.21, -0.012);
+    const backHair = new THREE.SphereGeometry(0.126, 10, 6, Math.PI * 1.1, Math.PI * 0.8, Math.PI * 0.25, Math.PI * 0.45).translate(0, 0.21, -0.012);
     G.hairShort = merge([vc(cap), vc(backHair)]);
     const cap2 = cap.clone();
     const back = new THREE.CylinderGeometry(0.11, 0.09, 0.26, 10, 1, true, Math.PI * 0.6, Math.PI * 1.8).translate(0, 0.12, -0.02);

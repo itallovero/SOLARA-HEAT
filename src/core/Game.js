@@ -388,10 +388,9 @@ export class Game {
     pl.lastPos = pl.position.clone();
 
     this.env.update(dt, pl.position);
-    // daily income at 08:00
-    const day = Math.floor((this.stats.playTime * this.env.daySpeed + 17.2 - 8) / 24);
-    if (this.lastDay !== null && day > this.lastDay) this.activities.dailyIncome();
-    this.lastDay = day;
+    // daily income when the clock passes 08:00
+    if (this.lastHour !== undefined && this.lastHour < 8 && this.env.hour >= 8 && this.env.hour < 9) this.activities.dailyIncome();
+    this.lastHour = this.env.hour;
 
     this.city.update(dt, U.uNight.value);
     this.vehicles.update(dt);

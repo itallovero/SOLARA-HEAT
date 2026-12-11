@@ -3,12 +3,13 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "SOLARA HEAT — open-world 3D browser game set in the original city of Porto Solara.",
+  "description": "SOLARA HEAT \u2014 open-world 3D browser game set in the original city of Porto Solara.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test:smoke": "node scripts/smoke-test.mjs"
+    "test:smoke": "node scripts/smoke-test.mjs",
+    "test:missions": "node scripts/mission-test.mjs"
   },
   "dependencies": {
     "three": "0.187.0"
