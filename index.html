@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLARA HEAT — Porto Solara</title>
+  <meta name="description" content="SOLARA HEAT: jogo 3D de mundo aberto no navegador, ambientado na cidade fictícia de Porto Solara." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='16' fill='%23ffb000'/><g stroke='%23ff4fd8' stroke-width='5'><line x1='32' y1='2' x2='32' y2='12'/><line x1='32' y1='52' x2='32' y2='62'/><line x1='2' y1='32' x2='12' y2='32'/><line x1='52' y1='32' x2='62' y2='32'/></g></svg>" />
+  <script type="module" crossorigin src="./assets/index-Bp21mKSL.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BcGxzsYy.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- LOADING -->
+  <div id="loading" class="screen">
+    <div class="sunset-bg"></div>
+    <div class="logo"><span class="l1">SOLARA</span><span class="l2">HEAT</span></div>
+    <div class="load-bar"><div id="load-fill"></div></div>
+    <div id="load-msg">Iniciando…</div>
+    <div id="load-tip" class="tip"></div>
+  </div>
+
+  <!-- MAIN MENU -->
+  <div id="menu" class="screen hidden">
+    <div class="menu-left">
+      <div class="logo big"><span class="l1">SOLARA</span><span class="l2">HEAT</span></div>
+      <div class="tagline">Porto Solara · onde o sol nunca se põe e a maré sempre sobe</div>
+      <nav class="menu-items">
+        <button id="btn-continue" class="mi">Continuar</button>
+        <button id="btn-new" class="mi">Novo Jogo</button>
+        <button id="btn-settings" class="mi">Configurações</button>
+        <button id="btn-controls" class="mi">Controles</button>
+        <button id="btn-credits" class="mi">Créditos</button>
+      </nav>
+      <div class="menu-foot">v1.0.0 · Jogo original · Three.js · Áudio 100% procedural</div>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" style="display:none">
+    <div id="topright">
+      <div id="clock">17:00</div>
+      <div id="money">$0</div>
+      <div id="stars"></div>
+      <div id="weapon"></div>
+    </div>
+    <div id="mm-wrap">
+      <canvas id="minimap" width="200" height="200"></canvas>
+      <div id="bars">
+        <div id="hp-bar" class="bar"><div id="hp-fill"></div></div>
+        <div id="ar-bar" class="bar"><div id="ar-fill"></div></div>
+      </div>
+    </div>
+    <div id="speedo">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="45" class="arc-bg"/><circle id="spd-arc" cx="60" cy="60" r="45" class="arc"/></svg>
+      <div id="spd-num">0</div><div class="spd-unit">km/h</div><div id="spd-gear">N</div>
+      <div id="spd-name"></div>
+      <div class="spd-bars"><div class="sb"><div id="spd-health"></div></div><div class="sb nitro"><div id="spd-nitro"></div></div></div>
+    </div>
+    <div id="objective"></div>
+    <div id="mtimer"></div>
+    <div id="notes"></div>
+    <div id="prompt"></div>
+    <div id="hint"></div>
+    <div id="area"></div>
+    <div id="radio"></div>
+    <div id="crosshair"><span></span></div>
+    <div id="hitmarker">✕</div>
+    <div id="bigtext"></div>
+    <div id="drift"></div>
+    <div id="stunt"></div>
+    <div id="mstart"></div>
+    <div id="mresult"></div>
+    <div id="boss"><div id="boss-name"></div><div class="bar"><div id="boss-fill"></div></div></div>
+    <div id="dialog"></div>
+    <div id="damage-vignette"></div>
+    <div id="fps"></div>
+    <div id="ticker"><span id="ticker-text"></span></div>
+  </div>
+  <div id="letterbox-top" class="lb"></div><div id="letterbox-bot" class="lb"></div>
+
+  <!-- OVERLAY (death/busted) -->
+  <div id="overlay" class="hidden"><div id="ov-title"></div><div id="ov-sub"></div></div>
+
+  <!-- PANELS (pause, shops, map...) -->
+  <div id="panel" class="screen hidden">
+    <div class="panel-box">
+      <div class="panel-head"><div id="panel-title"></div><div id="panel-tabs"></div></div>
+      <div id="panel-body"></div>
+      <div class="panel-foot" id="panel-foot"></div>
+    </div>
+  </div>
+
+  <div id="clicklock" class="hidden">Clique para jogar</div>
+  <noscript>Este jogo precisa de JavaScript e WebGL.</noscript>
+</body>
+</html>
