@@ -35,9 +35,9 @@ function merge(geos) {
 }
 // limb: rounded capsule hanging down from the joint (pivot at y=0)
 function limb(r0, r1, len) {
-  const g = new THREE.CylinderGeometry(r0, r1, len, 8, 1).translate(0, -len / 2, 0);
-  const cap = new THREE.SphereGeometry(r1, 8, 6).translate(0, -len, 0);
-  const top = new THREE.SphereGeometry(r0, 8, 6);
+  const g = new THREE.CylinderGeometry(r0, r1, len, 7, 1, true).translate(0, -len / 2, 0);
+  const cap = new THREE.SphereGeometry(r1, 7, 4).translate(0, -len, 0);
+  const top = new THREE.SphereGeometry(r0, 7, 4);
   return merge([vc(g), vc(cap), vc(top)]);
 }
 
@@ -162,6 +162,7 @@ export class HumanSystem {
       im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false;
       for (let i = 0; i < n; i++) { im.setMatrixAt(i, ZERO); im.setColorAt(i, new THREE.Color(1, 1, 1)); }
+      im.count = 0;
       scene.add(im);
       return im;
     };
@@ -180,7 +181,10 @@ export class HumanSystem {
 
   add(h) {
     if (!this.free.length) return null;
-    h.slot = this.free.pop();
+    // always use the lowest free slot so instance counts stay compact
+    let bi = 0;
+    for (let i = 1; i < this.free.length; i++) if (this.free[i] < this.free[bi]) bi = i;
+    h.slot = this.free.splice(bi, 1)[0];
     this.humans.push(h);
     this.applyColors(h);
     return h;
@@ -225,7 +229,14 @@ export class HumanSystem {
       if (!h.visible || (camPos && h.pos.distanceToSquared(camPos) > 220 * 220)) { this.hide(s); continue; }
       this.pose(h, dt);
     }
-    for (const k in P) P[k].instanceMatrix.needsUpdate = true;
+    let maxSlot = -1;
+    for (const h of this.humans) if (h.slot > maxSlot) maxSlot = h.slot;
+    const n = maxSlot + 1;
+    for (const k in P) {
+      const im = P[k];
+      im.count = im.instanceMatrix.count > this.cap ? n * 2 : n;
+      im.instanceMatrix.needsUpdate = true;
+    }
   }
 
   pose(h, dt) {

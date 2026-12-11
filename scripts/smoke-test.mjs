@@ -114,8 +114,8 @@ await step('save + reload + continue', async () => {
 });
 await step('performance sample', async () => {
   await page.waitForTimeout(4000);
-  const s = await ev(() => ({ fps: window.__game.fps, calls: window.__game.renderer.info.render.calls, tris: window.__game.renderer.info.render.triangles }));
-  results.push(`  headless software-GL (SwiftShader, no GPU) fps=${s.fps.toFixed(1)} drawCalls=${s.calls} triangles=${s.tris}`);
+  const s = await ev(() => { const g = window.__game; g.renderer.render(g.scene, g.camera); return { fps: g.fps, calls: g.renderer.info.render.calls, tris: g.renderer.info.render.triangles }; });
+  results.push(`  headless software-GL (SwiftShader, no GPU) fps=${s.fps.toFixed(1)} main-pass drawCalls=${s.calls} triangles=${s.tris}`);
 });
 
 console.log(results.join('\n'));

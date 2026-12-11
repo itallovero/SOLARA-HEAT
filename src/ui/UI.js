@@ -214,6 +214,7 @@ export class UI {
     el.innerHTML = `
       ${row('Predefinição gráfica', `<select id="preset">${Object.keys(PRESETS).map((p) => `<option ${S.quality === p ? 'selected' : ''}>${p}</option>`).join('')}</select>`)}
       ${row('Escala de resolução', rng('renderScale', 0.5, 1.5, 0.05))}
+      ${row('Resolução dinâmica (mantém ~60 FPS)', chk('autoRes'))}
       ${row('Sombras (0 desligadas – 3 ultra)', rng('shadows', 0, 3, 1))}
       ${row('Bloom (brilho neon)', chk('bloom'))}
       ${row('Pós-processamento cinematográfico', chk('post'))}

@@ -671,7 +671,7 @@ export class City {
     // sand beach: south and east, sloped
     const sandMat = createGroundMaterial(T.sand, { normalMap: T.sandN, roughness: 1, wetFactor: 0.3 });
     const seg = 2;
-    const geo = new THREE.PlaneGeometry(1600, 1600, 220, 220).rotateX(-Math.PI / 2);
+    const geo = new THREE.PlaneGeometry(1600, 1600, 170, 170).rotateX(-Math.PI / 2);
     const p = geo.attributes.position;
     const uv = geo.attributes.uv;
     for (let i = 0; i < p.count; i++) {

@@ -26,7 +26,7 @@ export class VehicleManager {
 
   buildTrafficLights() {
     const poles = this.game.city.trafficLightPoles;
-    const g = new THREE.SphereGeometry(0.16, 8, 6);
+    const g = new THREE.BoxGeometry(0.26, 0.26, 0.26);
     const m = new THREE.MeshBasicMaterial({ toneMapped: false });
     this.tl = new THREE.InstancedMesh(g, m, poles.length * 2);
     const mm = new THREE.Matrix4();

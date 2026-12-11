@@ -175,7 +175,7 @@ export class Game {
 
   applySettings() {
     const S = this.settings.data;
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5) * S.renderScale);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5) * S.renderScale * (this.dynScale ?? 1));
     this.renderer.shadowMap.enabled = S.shadows > 0;
     this.env.setShadowQuality(S.shadows);
     this.scene.traverse((o) => { if (o.material && o.isMesh) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m) => (m.needsUpdate = true)); } });
@@ -190,6 +190,25 @@ export class Game {
     this.audio.setVoiceEnabled?.(S.djVoice);
     this.resize();
   }
+  // Dynamic resolution: keeps the frame rate near 60 FPS on weaker GPUs
+  autoResolution() {
+    const S = this.settings.data;
+    if (!S.autoRes || this.paused || !this.started) return;
+    const base = Math.min(window.devicePixelRatio, 1.5) * S.renderScale;
+    this.dynScale = this.dynScale ?? 1;
+    this.fpsHist = (this.fpsHist || []).concat(this.fps).slice(-4);
+    if (this.fpsHist.length < 4) return;
+    const avg = this.fpsHist.reduce((a, b) => a + b, 0) / 4;
+    let ns = this.dynScale;
+    if (avg < 45 && ns > 0.55) ns = Math.max(0.55, ns - 0.1);
+    else if (avg > 58 && ns < 1) ns = Math.min(1, ns + 0.05);
+    if (ns !== this.dynScale) {
+      this.dynScale = ns; this.fpsHist = [];
+      this.renderer.setPixelRatio(base * ns);
+      this.resize();
+    }
+  }
+
   resize() {
     const w = window.innerWidth, h = window.innerHeight;
     this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
@@ -350,7 +369,7 @@ export class Game {
     this.lastNow = now;
     let dt = Math.min(real, 0.05);
     this.fpsAcc += real; this.fpsN++;
-    if (this.fpsAcc > 0.5) { this.fps = this.fpsN / this.fpsAcc; this.fpsAcc = 0; this.fpsN = 0; }
+    if (this.fpsAcc > 0.5) { this.fps = this.fpsN / this.fpsAcc; this.fpsAcc = 0; this.fpsN = 0; this.autoResolution(); }
     if (!this.paused && this.started) {
       dt *= this.timeScale;
       this.update(dt);

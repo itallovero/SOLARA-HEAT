@@ -66,7 +66,7 @@ Requisitos para jogar: um navegador moderno com **WebGL2** (Chrome, Edge ou Fire
 - Pós-processamento: bloom, color grading neon-noir, vinheta, aberração cromática, grão de filme e MSAA.
 
 **Personagens**
-- Humanos articulados com 14 partes e animação procedural: caminhada, corrida, pulo, queda, direção, nado, mira, soco e queda ao ser derrubado.
+- Humanos articulados com 16 partes e animação procedural: caminhada, corrida, pulo, queda, direção, nado, mira, soco e queda ao ser derrubado.
 - Todos os humanos são desenhados com *GPU instancing* (cerca de 14 chamadas de desenho para a população inteira).
 - Câmera em 3ª pessoa com colisão, mira sobre o ombro, FOV dinâmico e tremor de câmera.
 

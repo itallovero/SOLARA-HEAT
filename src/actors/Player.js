@@ -242,6 +242,7 @@ export class Player {
     this.cam.yaw = v.yaw + Math.PI; this.cam.idleT = 9;
     g.audio.setRadioOn(true);
     g.hud.notify(v.spec.name, 1.6);
+    if (g.audio.stationName) g.hud.radio(g.audio.stationName);
     g.onEnterVehicle(v);
   }
   exitVehicle(force = false) {

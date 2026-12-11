@@ -12,7 +12,7 @@ export const PRESETS = {
 const DEFAULTS = {
   ...PRESETS.high,
   master: 0.85, sfx: 0.85, music: 0.5, ambient: 0.6, djVoice: true,
-  sensitivity: 1.0, invertY: false, fov: 70, showFps: false, minimapRotate: true, subtitles: true,
+  sensitivity: 1.0, invertY: false, autoRes: true, fov: 70, showFps: false, minimapRotate: true, subtitles: true,
 };
 
 export class Settings {
